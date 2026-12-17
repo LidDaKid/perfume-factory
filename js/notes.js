@@ -218,8 +218,28 @@ const SCENTS = [
   {id: 'o-cemetery', name: 'Moonlit Cemetery', notes: {rain: 3, ivy: 3, rose: 2, oldbooks: 2, incense: 2, musk: 1}},
   {id: 'o-pumpkinking', name: 'Pumpkin King', notes: {pumpkin: 4, bloodorange: 2, clove: 1, woodsmoke: 2, vanilla: 3}},
   {id: 'o-bloodmoon', name: 'Blood Moon', notes: {pomegranate: 3, bloodorange: 3, pinkpepper: 1, rose: 2, amber: 3, leather: 1}},
+  // christmas
+  {id: 'traditions', name: 'Family Tradition', insp: 'Holiday Traditions', notes: {cranberry: 2, fir: 4, cinnamon: 2, clove: 1, cedar: 2, amber: 1}},
+  {id: 'winter', name: 'First Frost', insp: 'Winter', notes: {pear: 2, frost: 4, peony: 2, cashmere: 3, musk: 3}},
+  {id: 'o-sugarplum', name: 'Sugar Plum Fairy', notes: {plum: 4, sugar: 4, cottoncandy: 2, vanilla: 2, musk: 1}},
+  {id: 'o-candycane', name: 'Candy Cane Lane', notes: {peppermint: 5, strawberry: 1, sugar: 4, vanilla: 2}},
+  {id: 'o-cocoabar', name: 'Hot Cocoa Bar', notes: {cocoa: 4, marshmallow: 3, peppermint: 1, cream: 3, caramel: 1}},
+  {id: 'o-stockings', name: 'Fireplace Stockings', notes: {tangerine: 2, cinnamon: 2, woodsmoke: 3, cashmere: 3, vanilla: 2}},
+  {id: 'o-cabin', name: 'Snowed-In Cabin', notes: {frost: 2, fir: 3, cedar: 3, woodsmoke: 2, maple: 2}},
+  {id: 'o-treefarm', name: 'Christmas Tree Farm', notes: {fir: 6, juniper: 2, greenleaves: 1, moss: 2, cedar: 1}},
+  {id: 'o-gbhouse', name: 'Gingerbread House', notes: {ginger: 3, cinnamon: 2, brownsugar: 3, cake: 2, buttercream: 2, cottoncandy: 1}},
+  {id: 'o-eggnog', name: 'Eggnog', notes: {nutmeg: 2, cinnamon: 1, cream: 4, vanilla: 3, bourbon: 2}},
+  {id: 'o-cranorange', name: 'Cranberry Orange Bread', notes: {cranberry: 4, orange: 3, cake: 3, buttercream: 2, sugar: 1}},
+  {id: 'o-blackxmas', name: 'Black Christmas', notes: {blackcherry: 3, fir: 3, incense: 3, clove: 1, amber: 2, patchouli: 1}},
+  {id: 'o-ornament', name: 'Velvet Ornament', notes: {pomegranate: 3, rose: 2, cinnamon: 1, amber: 3, vanilla: 2, musk: 2}},
+  {id: 'o-mistletoe', name: 'Mistletoe Kiss', notes: {redapple: 2, peony: 3, fir: 2, sugar: 2, vanilla: 2, musk: 2}},
+  {id: 'o-silverbells', name: 'Silver Bells', notes: {pear: 3, frost: 4, freesia: 2, musk: 4}},
+  {id: 'o-snowglobe', name: 'Snow Globe', notes: {peppermint: 1, frost: 3, marshmallow: 3, sugar: 3, musk: 3}},
+  {id: 'o-pajamas', name: 'Christmas Morning PJs', notes: {coffee: 2, cinnamon: 2, cotton: 3, cashmere: 3, vanilla: 2}},
+  {id: 'o-workshop', name: "Elf Workshop", notes: {cedar: 3, cinnamon: 2, caramel: 3, sugar: 3, vanilla: 1}},
 ];
 
+const XMAS = new Set('traditions winter o-sugarplum o-candycane o-cocoabar o-stockings o-cabin o-treefarm o-gbhouse o-eggnog o-cranorange o-blackxmas o-ornament o-mistletoe o-silverbells o-snowglobe o-pajamas o-workshop candyapple noel peppermint snowball gingerbread cookie snowcashmere cranberry wreath bark xmasmorning sparklesnow balsam cocoa snowberry fireside o-snowday'.split(' '));
 const SPOOKY = new Set('ghoulfriend o-blackcat o-ghoststory o-witchgarden o-hayride o-spiderlace o-monster o-treatbag o-cemetery o-pumpkinking o-bloodmoon vampblood witchesbrew poisonapple candycorn o-vampkiss o-oxblood o-graveyard o-coffincandy o-library o-mallgoth o-candle o-velvetcoffin o-pumpkinpatch darkkiss night amethyst'.split(' '));
 const POPULAR = new Set('ghoulfriend touchgold vampblood lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
 const STRENGTHS = {mist: {name: 'Body mist', oil: 0.05}, edt: {name: 'Eau de toilette', oil: 0.10}, edp: {name: 'Eau de parfum', oil: 0.20}};
