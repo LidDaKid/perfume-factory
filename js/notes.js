@@ -206,10 +206,22 @@ const SCENTS = [
   {id: 'witchesbrew', name: 'Cauldron Bubble', insp: 'Witches Brew', notes: {plum: 3, blackcurrant: 3, clove: 1, patchouli: 3, amber: 2, woodsmoke: 1}},
   {id: 'poisonapple', name: 'One Bite Apple', insp: 'Poison Apple', notes: {redapple: 5, blackcherry: 2, cinnamon: 1, caramel: 2, musk: 2}},
   {id: 'candycorn', name: 'Candy Corn Rows', insp: 'Candy Corn', notes: {buttercream: 3, honey: 3, sugar: 4, vanilla: 3}},
+  {id: 'ghoulfriend', name: 'Ghoulie Bestie', insp: 'Ghoul Friend', notes: {lime: 2, berries: 3, cottoncandy: 3, marshmallow: 2, vanilla: 2, musk: 1}},
+  {id: 'touchgold', name: 'Gilded Glow', insp: 'Touch of Gold', notes: {tangerine: 2, orchid: 3, honey: 2, amber: 4, vanilla: 2, musk: 2}},
+  {id: 'o-blackcat', name: 'Black Cat Nap', notes: {plum: 2, violet: 2, cashmere: 4, vanilla: 2, musk: 3}},
+  {id: 'o-ghoststory', name: 'Ghost Story', notes: {frost: 3, marshmallow: 4, lily: 2, musk: 4}},
+  {id: 'o-witchgarden', name: "Witch's Garden", notes: {basil: 3, lavender: 3, moss: 3, incense: 2, cedar: 1}},
+  {id: 'o-hayride', name: 'Midnight Hayride', notes: {redapple: 3, cinnamon: 1, woodsmoke: 4, cedar: 3, caramel: 2}},
+  {id: 'o-spiderlace', name: 'Spider Lace', notes: {blackberry: 2, rose: 3, violet: 3, patchouli: 2, musk: 3}},
+  {id: 'o-monster', name: 'Monster Slime', notes: {lime: 3, greenapple: 4, marshmallow: 3, sugar: 2}},
+  {id: 'o-treatbag', name: 'Trick-or-Treat Bag', notes: {cocoa: 3, caramel: 3, cottoncandy: 2, sugar: 3, vanilla: 2}},
+  {id: 'o-cemetery', name: 'Moonlit Cemetery', notes: {rain: 3, ivy: 3, rose: 2, oldbooks: 2, incense: 2, musk: 1}},
+  {id: 'o-pumpkinking', name: 'Pumpkin King', notes: {pumpkin: 4, bloodorange: 2, clove: 1, woodsmoke: 2, vanilla: 3}},
+  {id: 'o-bloodmoon', name: 'Blood Moon', notes: {pomegranate: 3, bloodorange: 3, pinkpepper: 1, rose: 2, amber: 3, leather: 1}},
 ];
 
-const SPOOKY = new Set('vampblood witchesbrew poisonapple candycorn o-vampkiss o-oxblood o-graveyard o-coffincandy o-library o-mallgoth o-candle o-velvetcoffin o-pumpkinpatch darkkiss night amethyst'.split(' '));
-const POPULAR = new Set('vampblood lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
+const SPOOKY = new Set('ghoulfriend o-blackcat o-ghoststory o-witchgarden o-hayride o-spiderlace o-monster o-treatbag o-cemetery o-pumpkinking o-bloodmoon vampblood witchesbrew poisonapple candycorn o-vampkiss o-oxblood o-graveyard o-coffincandy o-library o-mallgoth o-candle o-velvetcoffin o-pumpkinpatch darkkiss night amethyst'.split(' '));
+const POPULAR = new Set('ghoulfriend touchgold vampblood lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
 const STRENGTHS = {mist: {name: 'Body mist', oil: 0.05}, edt: {name: 'Eau de toilette', oil: 0.10}, edp: {name: 'Eau de parfum', oil: 0.20}};
 const DROP_ML = 0.05;
 const BOTTLES = [['mist', 'Mist'], ['round', 'Round'], ['tall', 'Tall'], ['heart', 'Heart'], ['vintage', 'Vintage']];
