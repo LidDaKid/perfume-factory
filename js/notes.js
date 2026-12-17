@@ -21,6 +21,7 @@ const NOTES = [
   ['fig', 'Fig', 'top', 'fruity', '#7a4a6a'], ['rhubarb', 'Rhubarb', 'top', 'fruity', '#e06080'],
   ['lychee', 'Lychee', 'top', 'fruity', '#f8d8e0'], ['pinkpepper', 'Pink Pepper', 'top', 'spicy', '#e07080'],
   ['bloodorange', 'Blood Orange', 'top', 'citrus', '#d8302a'],
+  ['blueberry', 'Blueberry', 'top', 'fruity', '#4a5ab8'],
   ['rose', 'Rose', 'heart', 'floral', '#f06080'], ['peony', 'Peony', 'heart', 'floral', '#f8a0c0'], ['jasmine', 'Jasmine', 'heart', 'floral', '#f8f0c0'],
   ['gardenia', 'Gardenia', 'heart', 'floral', '#f8f4e0'], ['freesia', 'Freesia', 'heart', 'floral', '#e8d0f8'], ['sweetpea', 'Sweet Pea', 'heart', 'floral', '#f8b8e0'],
   ['lavender', 'Lavender', 'heart', 'floral', '#b098e0'], ['lily', 'Lily', 'heart', 'floral', '#f8e8f0'], ['magnolia', 'Magnolia', 'heart', 'floral', '#f8d8e0'],
@@ -281,13 +282,72 @@ const SCENTS = [
   {id: 'o-lilysunday', name: 'Lily Sunday', notes: {lily: 5, freesia: 2, greenleaves: 2, musk: 3}},
   {id: 'o-daffodil', name: 'Daffodil Morning', notes: {lemon: 2, mimosa: 4, daisy: 2, greenleaves: 3, musk: 1}},
   {id: 'o-pastel', name: 'Pastel Egg Dye', notes: {berries: 2, sweetpea: 3, cottoncandy: 2, sugar: 2, musk: 3}},
+  // summer
+  {id: 'o-poolday', name: 'Pool Day', notes: {cucumber: 2, seasalt: 3, aloe: 3, coconut: 2, musk: 2}},
+  {id: 'o-sunscreen', name: 'Sunscreen', notes: {coconut: 4, banana: 1, orchid: 2, vanilla: 3, musk: 2}},
+  {id: 'o-popsicle', name: 'Popsicle', notes: {strawberry: 3, lime: 2, berries: 2, sugar: 4}},
+  {id: 'o-bonfire', name: 'Beach Bonfire', notes: {seasalt: 2, woodsmoke: 4, marshmallow: 3, vanilla: 2, cedar: 1}},
+  {id: 'o-watermelonsugar', name: 'Watermelon Sugar', notes: {watermelon: 6, sugar: 3, musk: 2}},
+  {id: 'o-funnelcake', name: 'Boardwalk Funnel Cake', notes: {cake: 4, sugar: 4, brownsugar: 2, vanilla: 2}},
+  {id: 'o-smoothie', name: 'Mango Smoothie', notes: {mango: 5, banana: 2, pineapple: 1, cream: 3, sugar: 1}},
+  {id: 'o-firefly', name: 'Firefly Night', notes: {greenleaves: 3, honeysuckle: 4, rain: 2, musk: 3}},
+  {id: 'o-snowcone', name: 'Snow Cone', notes: {blackcherry: 2, berries: 3, blueberry: 2, frost: 2, sugar: 4}},
+  // fall + thanksgiving
+  {id: 'o-ciderdonut', name: 'Apple Cider Donut', notes: {redapple: 4, cinnamon: 3, cake: 3, sugar: 3}},
+  {id: 'o-pumpkinpie', name: 'Pumpkin Pie', notes: {pumpkin: 5, nutmeg: 2, clove: 1, cream: 2, buttercream: 3}},
+  {id: 'o-pecanpie', name: 'Pecan Pie', notes: {praline: 4, maple: 3, brownsugar: 3, buttercream: 3}},
+  {id: 'o-cransauce', name: 'Cranberry Orange Relish', notes: {cranberry: 5, orange: 3, cinnamon: 1, sugar: 3}},
+  {id: 'o-leafpile', name: 'Leaf Pile', notes: {redapple: 2, moss: 3, cedar: 3, woodsmoke: 2, amber: 1}},
+  {id: 'o-cinnbroom', name: 'Cinnamon Broom', notes: {cinnamon: 5, clove: 2, orange: 1, cedar: 3, amber: 1}},
+  {id: 'o-maplelatte', name: 'Maple Latte', notes: {coffee: 3, maple: 4, cream: 3, cinnamon: 1}},
+  {id: 'o-thanksgiving', name: 'Thanksgiving Table', notes: {cranberry: 2, pumpkin: 3, cinnamon: 2, maple: 2, buttercream: 3}},
+  // st patrick's
+  {id: 'o-shamrock', name: 'Shamrock Field', notes: {greenleaves: 5, aloe: 2, rain: 2, musk: 3}},
+  {id: 'o-mintshake', name: 'Mint Shake', notes: {spearmint: 4, cream: 4, vanilla: 3, cocoa: 1}},
+  {id: 'o-potofgold', name: 'Pot of Gold', notes: {tangerine: 2, honey: 3, amber: 4, vanilla: 3}},
+  {id: 'o-irishrain', name: 'Irish Rain', notes: {rain: 5, moss: 3, ivy: 3, cedar: 2}},
+  {id: 'o-sherbet', name: 'Rainbow Sherbet', notes: {orange: 3, lime: 2, raspberry: 3, cream: 3, sugar: 2}},
+  {id: 'o-clover', name: 'Clover Honey', notes: {greenleaves: 3, honey: 4, chamomile: 2, musk: 3}},
+  // july 4th
+  {id: 'o-firecracker', name: 'Firecracker Pop', notes: {blackcherry: 3, lemon: 2, blueberry: 3, sugar: 4}},
+  {id: 'o-sparkler', name: 'Sparkler', notes: {bergamot: 3, pinkpepper: 2, frost: 2, woodsmoke: 1, sugar: 2, musk: 2}},
+  {id: 'o-alamode', name: 'Apple Pie a la Mode', notes: {redapple: 4, cinnamon: 2, buttercream: 3, vanilla: 3, cream: 2}},
+  {id: 'o-bluelemonade', name: 'Blueberry Lemonade', notes: {blueberry: 5, lemon: 4, sugar: 3, musk: 1}},
+  {id: 'o-rwb', name: 'Red White + Blueberry', notes: {strawberry: 3, blueberry: 3, cream: 3, sugar: 3}},
+  {id: 'o-picnic', name: 'Picnic Blanket', notes: {watermelon: 3, greenleaves: 3, cotton: 4, musk: 2}},
+  // new year's
+  {id: 'o-midnightchamp', name: 'Midnight Champagne', notes: {prosecco: 5, pear: 2, sugar: 2, musk: 3}},
+  {id: 'o-discoball', name: 'Disco Ball', notes: {bergamot: 2, prosecco: 3, frost: 2, amber: 3, musk: 2}},
+  {id: 'o-confetti', name: 'Confetti Cake', notes: {cake: 5, buttercream: 3, cottoncandy: 2, sugar: 2, vanilla: 1}},
+  {id: 'o-nykiss', name: "New Year's Kiss", notes: {prosecco: 3, rose: 3, vanilla: 3, musk: 3}},
+  {id: 'o-sequins', name: 'Silver Sequins', notes: {pear: 2, frost: 3, freesia: 3, musk: 4}},
+  // hanukkah
+  {id: 'o-sufganiyot', name: 'Jelly Donut', notes: {strawberry: 3, raspberry: 2, cake: 4, sugar: 3, buttercream: 1}},
+  {id: 'o-gelt', name: 'Chocolate Gelt', notes: {cocoa: 6, sugar: 3, vanilla: 3}},
+  {id: 'o-menorah', name: 'Menorah Glow', notes: {honey: 4, amber: 3, vanilla: 3, incense: 1}},
+  {id: 'o-bluesilver', name: 'Blue + Silver', notes: {bergamot: 2, waterlily: 4, frost: 3, musk: 3}},
+  {id: 'o-applesauce', name: 'Cinnamon Applesauce', notes: {redapple: 6, cinnamon: 3, sugar: 2, vanilla: 1}},
+  // birthday
+  {id: 'o-funfetti', name: 'Funfetti', notes: {cake: 4, sugar: 4, cottoncandy: 2, vanilla: 3}},
+  {id: 'o-balloons', name: 'Balloon Bouquet', notes: {peach: 2, berries: 3, cottoncandy: 3, musk: 3}},
+  {id: 'o-icecreamcake', name: 'Ice Cream Cake', notes: {cocoa: 3, cream: 4, cake: 3, vanilla: 3}},
+  {id: 'o-punch', name: 'Party Punch', notes: {berries: 3, pineapple: 3, orange: 3, sugar: 3}},
+  {id: 'o-candlewish', name: 'Candle Wish', notes: {honey: 2, vanilla: 5, amber: 2, sugar: 3}},
 ];
 
+const SUMMER = new Set('o-poolday o-sunscreen o-popsicle o-bonfire o-watermelonsugar o-funnelcake o-smoothie o-firefly o-snowcone pineapple waikiki maitai margarita lime cucmelon melonade ocean hibiscus bahamas plumeria mango'.split(' '));
+const FALL = new Set('o-ciderdonut o-pumpkinpie o-pecanpie o-cransauce o-leafpile o-cinnbroom o-maplelatte o-thanksgiving leaves pumpkin sweater flannel waffles pumpkincake caramelapple latte pumpkinapple toddy vpm o-hayride o-pumpkinpatch'.split(' '));
+const STPAT = new Set('o-shamrock o-mintshake o-potofgold o-irishrain o-sherbet o-clover spa basil touchgold'.split(' '));
+const JULY4 = new Set('o-firecracker o-sparkler o-alamode o-bluelemonade o-rwb o-picnic gingham pinklemonade'.split(' '));
+const NYE = new Set('o-midnightchamp o-discoball o-confetti o-nykiss o-sequins toast bellini strawchamp touchgold'.split(' '));
+const HANUKKAH = new Set('o-sufganiyot o-gelt o-menorah o-bluesilver o-applesauce o-candle'.split(' '));
+const BDAY = new Set('o-funfetti o-balloons o-icecreamcake o-punch o-candlewish bdaycake cupcake o-confetti o-convohearts'.split(' '));
 const VALENTINE = new Set('o-loveletter o-chocberry o-convohearts o-cupid o-redvelvet o-rosebath o-heartbreak o-galentines o-cherrybomb o-lipbalm o-bouquet o-velvetval o-pinkchampkiss darkkiss chiffon lovespell romantic paris rose strawchamp o-vampkiss o-lipgloss o-vanillarose'.split(' '));
 const EASTER = new Set('o-jellybeans o-peeps o-bunnytail o-basket o-carrotcake o-tulips o-lemonmeringue o-hotcross o-chocbunny o-robinegg o-lilysunday o-daffodil o-pastel sweetpea lilac sakura freesia o-fairy'.split(' '));
 const XMAS = new Set('traditions winter o-sugarplum o-candycane o-cocoabar o-stockings o-cabin o-treefarm o-gbhouse o-eggnog o-cranorange o-blackxmas o-ornament o-mistletoe o-silverbells o-snowglobe o-pajamas o-workshop candyapple noel peppermint snowball gingerbread cookie snowcashmere cranberry wreath bark xmasmorning sparklesnow balsam cocoa snowberry fireside o-snowday'.split(' '));
 const SPOOKY = new Set('ghoulfriend o-blackcat o-ghoststory o-witchgarden o-hayride o-spiderlace o-monster o-treatbag o-cemetery o-pumpkinking o-bloodmoon vampblood witchesbrew poisonapple candycorn o-vampkiss o-oxblood o-graveyard o-coffincandy o-library o-mallgoth o-candle o-velvetcoffin o-pumpkinpatch darkkiss night amethyst'.split(' '));
 const POPULAR = new Set('ghoulfriend touchgold vampblood lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
+const HOLS = {spooky: SPOOKY, xmas: XMAS, val: VALENTINE, easter: EASTER, summer: SUMMER, fall: FALL, stpat: STPAT, july4: JULY4, nye: NYE, hanukkah: HANUKKAH, bday: BDAY};
 const STRENGTHS = {mist: {name: 'Body mist', oil: 0.05}, edt: {name: 'Eau de toilette', oil: 0.10}, edp: {name: 'Eau de parfum', oil: 0.20}};
 const DROP_ML = 0.05;
 const BOTTLES = [['mist', 'Mist'], ['round', 'Round'], ['tall', 'Tall'], ['heart', 'Heart'], ['vintage', 'Vintage']];
