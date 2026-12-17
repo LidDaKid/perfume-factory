@@ -368,9 +368,29 @@ const SCENTS = [
   {id: 'o-choker', name: 'Velvet Choker', notes: {rose: 4, leather: 2, vanilla: 4, musk: 2}},
   {id: 'o-blacklace', name: 'Black Lace', notes: {violet: 3, iris: 2, vanilla: 3, patchouli: 1, musk: 4}},
   {id: 'o-sleepyvamp', name: 'Sleepy Vampire', notes: {lavender: 3, blackcherry: 3, vanilla: 4, musk: 2}},
+  // more britney
+  {id: 'curiouscontrol', name: 'In Control', insp: 'Curious In Control', notes: {tangerine: 2, kiwi: 2, lily: 3, vanilla: 3, amber: 2, sandalwood: 1}},
+  {id: 'believe', name: 'Believe It', insp: 'Believe', notes: {tangerine: 3, honeysuckle: 3, freesia: 2, vanilla: 2, musk: 3}},
+  {id: 'hiddenfantasy', name: 'Secret Fantasy', insp: 'Hidden Fantasy', notes: {tangerine: 2, grapefruit: 2, jasmine: 3, amber: 3, vanilla: 2, sandalwood: 1}},
+  {id: 'radiance', name: 'Spotlight', insp: 'Radiance', notes: {berries: 2, orangeblossom: 3, tuberose: 2, iris: 2, vanilla: 2, musk: 2}},
+  {id: 'cosmicradiance', name: 'Cosmic Spotlight', insp: 'Cosmic Radiance', notes: {peach: 2, raspberry: 2, plumeria: 3, amber: 2, musk: 3}},
+  {id: 'fantasytwist', name: 'Fantasy Swirl', insp: 'Fantasy Twist', notes: {lychee: 2, blackcherry: 3, cake: 2, orchid: 2, vanilla: 3}},
+  {id: 'islandfantasy', name: 'Island Pop Star', insp: 'Island Fantasy', notes: {peach: 2, mango: 3, coconut: 3, orchid: 2, musk: 2}},
+  {id: 'niceremix', name: 'Nice Remix', insp: 'Fantasy The Nice Remix', notes: {kiwi: 2, lychee: 2, cake: 3, cottoncandy: 2, cocoa: 2, musk: 2}},
+  {id: 'naughtyremix', name: 'Naughty Remix', insp: 'Fantasy The Naughty Remix', notes: {plum: 3, blackcherry: 2, orchid: 2, vanilla: 3, amber: 2, musk: 1}},
+  {id: 'privateshow', name: 'Backstage Pass', insp: 'Private Show', notes: {pear: 2, peach: 2, almond: 3, cake: 2, vanilla: 3, musk: 1}},
+  {id: 'rockerfemme', name: 'Rocker Fantasy', insp: 'Rocker Femme Fantasy', notes: {tangerine: 2, pinkpepper: 2, rose: 2, patchouli: 2, leather: 2, vanilla: 2}},
+  {id: 'sunsetfantasy', name: 'Sunset Pop Star', insp: 'Sunset Fantasy', notes: {orange: 3, peach: 3, coconut: 2, orchid: 2, musk: 2}},
+  {id: 'prerogative', name: 'My Prerogative', insp: 'Prerogative', notes: {pear: 3, greenapple: 2, cedar: 3, sandalwood: 2, musk: 3}},
+  {id: 'glitterfantasy', name: 'Glitter Pop Star', insp: 'Glitter Fantasy', notes: {raspberry: 3, plum: 2, orchid: 3, vanilla: 3, musk: 2}},
+  {id: 'junglefantasy', name: 'Jungle Pop Star', insp: 'Jungle Fantasy', notes: {passionfruit: 3, banana: 1, greenleaves: 2, coconut: 2, vanilla: 2, musk: 2}},
+  {id: 'electricfantasy', name: 'Electric Pop Star', insp: 'Electric Fantasy', notes: {lime: 2, berries: 3, lily: 2, cottoncandy: 3, musk: 2}},
+  {id: 'mauifantasy', name: 'Maui Pop Star', insp: 'Maui Fantasy', notes: {pineapple: 3, plumeria: 3, coconut: 3, musk: 2}},
+  {id: 'fantasyintimate', name: 'Fantasy Hush', insp: 'Fantasy Intimate', notes: {honey: 3, orchid: 2, vanilla: 4, cashmere: 2, musk: 2}},
 ];
 
-const DESIGNER = new Set('cheirosa62 cheirosa68 cheirosa40 cloud sweetlikecandy vanilla28 pistgelato eilish you br540 blackopium lavieestbelle daisy flowerbomb cocomadem fantasy midfantasy curious circusfantasy vivajuicy blackstar forbiddenrose pinksugar'.split(' '));
+const BRITNEY = new Set('fantasy midfantasy curious circusfantasy curiouscontrol believe hiddenfantasy radiance cosmicradiance fantasytwist islandfantasy niceremix naughtyremix privateshow rockerfemme sunsetfantasy prerogative glitterfantasy junglefantasy electricfantasy mauifantasy fantasyintimate'.split(' '));
+const DESIGNER = new Set('curiouscontrol believe hiddenfantasy radiance cosmicradiance fantasytwist islandfantasy niceremix naughtyremix privateshow rockerfemme sunsetfantasy prerogative glitterfantasy junglefantasy electricfantasy mauifantasy fantasyintimate cheirosa62 cheirosa68 cheirosa40 cloud sweetlikecandy vanilla28 pistgelato eilish you br540 blackopium lavieestbelle daisy flowerbomb cocomadem fantasy midfantasy curious circusfantasy vivajuicy blackstar forbiddenrose pinksugar'.split(' '));
 const SUMMER = new Set('o-poolday o-sunscreen o-popsicle o-bonfire o-watermelonsugar o-funnelcake o-smoothie o-firefly o-snowcone pineapple waikiki maitai margarita lime cucmelon melonade ocean hibiscus bahamas plumeria mango'.split(' '));
 const FALL = new Set('o-ciderdonut o-pumpkinpie o-pecanpie o-cransauce o-leafpile o-cinnbroom o-maplelatte o-thanksgiving leaves pumpkin sweater flannel waffles pumpkincake caramelapple latte pumpkinapple toddy vpm o-hayride o-pumpkinpatch'.split(' '));
 const STPAT = new Set('o-shamrock o-mintshake o-potofgold o-irishrain o-sherbet o-clover spa basil touchgold'.split(' '));
