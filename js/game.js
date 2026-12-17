@@ -35,7 +35,7 @@
     $('scentGrid').classList.add('hidden'); $('shelfList').classList.add('hidden'); $('modes').classList.remove('hidden');
     LAB.view('title'); LAB.showDropper(null); LAB.selectNote(null); LAB.showLine(null); LAB.setLiquid(0, '#fff', 0); LAB.showStage(null); refreshShelf();
   }
-  const SCENT_CATS = [['all', 'All'], ['pop', 'Popular'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
+  const SCENT_CATS = [['all', 'All'], ['pop', 'Popular'], ['orig', 'Originals'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
   const GROUP = {citrus: 'fruity', fruity: 'fruity', floral: 'floral', gourmand: 'sweet', fresh: 'fresh', green: 'fresh', spicy: 'cozy', amber: 'cozy', woody: 'cozy', musky: null};
   let scentCat = 'all';
   function scentGroup(sc) { const t = {}; for (const id in sc.notes) { const k = GROUP[NOTE[id].fam]; if (k) t[k] = (t[k] || 0) + sc.notes[id]; }
@@ -48,9 +48,9 @@
     const grid = document.createElement('div'); grid.className = 'grid'; g.appendChild(grid);
     SCENT_CATS.forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (scentCat === k ? ' on' : ''); c.textContent = label;
       c.onclick = () => { SFX.click(); scentCat = k; showScents(); }; fil.appendChild(c); });
-    SCENTS.filter(sc => scentCat === 'all' || (scentCat === 'pop' ? POPULAR.has(sc.id) : scentGroup(sc) === scentCat)).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
+    SCENTS.filter(sc => scentCat === 'all' || (scentCat === 'pop' ? POPULAR.has(sc.id) : scentCat === 'orig' ? !sc.insp : scentGroup(sc) === scentCat)).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
       const dots = Object.keys(sc.notes).map(id => `<i style="background:${NOTE[id].color}"></i>`).join('');
-      b.innerHTML = `<b>${sc.name}</b><small>inspired by ${sc.insp}</small><span class="dots">${dots}</span><span class="best">${best[sc.id] ? starStr(best[sc.id]) : ''}</span>`;
+      b.innerHTML = `<b>${sc.name}</b><small>${sc.insp ? 'inspired by ' + sc.insp : 'Original'}</small><span class="dots">${dots}</span><span class="best">${best[sc.id] ? starStr(best[sc.id]) : ''}</span>`;
       b.onclick = () => { SFX.click(); start('recreate', sc); }; grid.appendChild(b); });
   }
   function showShelf() {
@@ -170,7 +170,7 @@
   function renderPhases() { const P = [['mix', 'Mix'], ['dilute', 'Dilute'], ['bottle', 'Bottle'], ['done', 'Smell']], i = P.findIndex(p => p[0] === S.phase);
     $('phases').innerHTML = P.map(([, l], k) => `<span class="${k < i ? 'past' : k === i ? 'on' : ''}">${l}</span>`).join(''); }
   function renderCard() {
-    const rc = S.mode === 'recreate'; $('rcTitle').textContent = rc ? S.scent.name : 'Your scent'; $('rcSub').textContent = rc ? 'inspired by ' + S.scent.insp : descriptor(S.drops);
+    const rc = S.mode === 'recreate'; $('rcTitle').textContent = rc ? S.scent.name : 'Your scent'; $('rcSub').textContent = rc ? (S.scent.insp ? 'inspired by ' + S.scent.insp : 'Original') : descriptor(S.drops);
     const rows = rc ? Object.entries(S.scent.notes) : Object.entries(S.drops);
     $('rcIng').innerHTML = rows.map(([id, n]) => { const y = S.drops[id] || 0, cls = !rc ? '' : y === n ? 'ok' : y > n ? 'over' : '';
       return `<tr data-id="${id}" class="${S.sel === id ? 'sel' : ''}"><td><i style="background:${NOTE[id].color}"></i>${NOTE[id].name}</td><td class="tier">${NOTE[id].tier}</td>${rc ? `<td class="need">${n}</td>` : ''}<td class="have ${cls}">${y}</td></tr>`; }).join('')

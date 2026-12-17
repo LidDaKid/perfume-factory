@@ -19,6 +19,7 @@ const NOTES = [
   ['cranberry', 'Cranberry', 'top', 'fruity', '#b01838'], ['pomegranate', 'Pomegranate', 'top', 'fruity', '#a01030'],
   ['passionfruit', 'Passionfruit', 'top', 'fruity', '#f0a020'], ['banana', 'Banana', 'top', 'fruity', '#f8e070'],
   ['fig', 'Fig', 'top', 'fruity', '#7a4a6a'], ['rhubarb', 'Rhubarb', 'top', 'fruity', '#e06080'],
+  ['lychee', 'Lychee', 'top', 'fruity', '#f8d8e0'], ['pinkpepper', 'Pink Pepper', 'top', 'spicy', '#e07080'],
   ['rose', 'Rose', 'heart', 'floral', '#f06080'], ['peony', 'Peony', 'heart', 'floral', '#f8a0c0'], ['jasmine', 'Jasmine', 'heart', 'floral', '#f8f0c0'],
   ['gardenia', 'Gardenia', 'heart', 'floral', '#f8f4e0'], ['freesia', 'Freesia', 'heart', 'floral', '#e8d0f8'], ['sweetpea', 'Sweet Pea', 'heart', 'floral', '#f8b8e0'],
   ['lavender', 'Lavender', 'heart', 'floral', '#b098e0'], ['lily', 'Lily', 'heart', 'floral', '#f8e8f0'], ['magnolia', 'Magnolia', 'heart', 'floral', '#f8d8e0'],
@@ -32,6 +33,7 @@ const NOTES = [
   ['coffee', 'Coffee', 'heart', 'gourmand', '#4a2a18'], ['aloe', 'Aloe', 'heart', 'fresh', '#a0e0a0'], ['tea', 'White Tea', 'heart', 'green', '#e8e0b0'],
   ['chamomile', 'Chamomile', 'heart', 'floral', '#f8f0a0'], ['frost', 'Icy Air', 'heart', 'fresh', '#d8f0ff'],
   ['basil', 'Basil', 'heart', 'green', '#4a9a40'], ['juniper', 'Juniper', 'heart', 'green', '#3a6a8a'], ['ivy', 'Ivy', 'heart', 'green', '#3a8a4a'],
+  ['lotus', 'Lotus', 'heart', 'floral', '#f0b8d0'], ['daisy', 'Daisy', 'heart', 'floral', '#fff8d0'],
   ['vanilla', 'Vanilla', 'base', 'gourmand', '#f0d8a0'], ['sugar', 'Sugar Crystals', 'base', 'gourmand', '#fff4e8'], ['caramel', 'Caramel', 'base', 'gourmand', '#c87a28'],
   ['coconut', 'Coconut', 'base', 'gourmand', '#fff8f0'], ['almond', 'Almond Crème', 'base', 'gourmand', '#f0e0c8'], ['marshmallow', 'Marshmallow', 'base', 'gourmand', '#fff0f4'],
   ['praline', 'Praline', 'base', 'gourmand', '#a86a3a'], ['tonka', 'Tonka Bean', 'base', 'gourmand', '#8a5a30'], ['buttercream', 'Buttercream', 'base', 'gourmand', '#fff0c8'],
@@ -42,6 +44,7 @@ const NOTES = [
   ['brownsugar', 'Brown Sugar', 'base', 'gourmand', '#a0602a'], ['cottoncandy', 'Cotton Candy', 'base', 'gourmand', '#f8b8e0'], ['maple', 'Maple', 'base', 'gourmand', '#b8661e'],
   ['cake', 'Cake Batter', 'base', 'gourmand', '#f8e4b0'], ['cream', 'Whipped Cream', 'base', 'gourmand', '#fffaf0'], ['leather', 'Leather', 'base', 'woody', '#5a3020'],
   ['bourbon', 'Bourbon', 'base', 'amber', '#a8501a'],
+  ['oldbooks', 'Old Paper', 'base', 'woody', '#c8a878'], ['incense', 'Incense', 'base', 'amber', '#7a5a5a'],
 ].map(([id, name, tier, fam, color]) => ({id, name, tier, fam, color}));
 const NOTE = {}; NOTES.forEach(n => NOTE[n.id] = n);
 
@@ -162,9 +165,44 @@ const SCENTS = [
   {id: 'snickerdoodle', name: 'Cinnamon Doodle', insp: 'Sugared Snickerdoodle', notes: {cinnamon: 4, sugar: 3, buttercream: 3, vanilla: 2, cake: 1}},
   {id: 'countrychic', name: 'Farmhouse Charm', insp: 'Country Chic', notes: {bergamot: 2, magnolia: 3, peony: 2, vanilla: 2, musk: 3}},
   {id: 'rhubarb', name: 'Strawberry Garden Pie', insp: 'Strawberry Rhubarb', notes: {strawberry: 5, rhubarb: 4, sugar: 2, buttercream: 2}},
+  // VS-style mists
+  {id: 'lovespell', name: 'Crush Charm', insp: 'Love Spell', notes: {peach: 4, cherryblossom: 5, jasmine: 2, musk: 2}},
+  {id: 'pureseduction', name: 'Plum Velvet', insp: 'Pure Seduction', notes: {plum: 5, berries: 3, freesia: 3, musk: 2}},
+  {id: 'bombshell', name: 'Bombshell Bloom', insp: 'Bombshell', notes: {passionfruit: 4, grapefruit: 1, peony: 4, orchid: 2, vanilla: 1, musk: 2}},
+  {id: 'heavenly', name: 'Cloud Nine', insp: 'Heavenly', notes: {peony: 2, cashmere: 3, sandalwood: 2, vanilla: 1, musk: 6}},
+  {id: 'velvetpetals', name: 'Petal Soft', insp: 'Velvet Petals', notes: {gardenia: 4, almond: 4, cream: 2, musk: 2}},
+  {id: 'coconutpassion', name: 'Coconut Crush', insp: 'Coconut Passion', notes: {coconut: 6, vanilla: 3, sugar: 2, musk: 2}},
+  {id: 'aquakiss', name: 'Rain Kiss', insp: 'Aqua Kiss', notes: {rain: 4, daisy: 3, freesia: 3, musk: 3}},
+  {id: 'midnightbloom', name: 'Night Garden', insp: 'Midnight Bloom', notes: {blackcurrant: 3, peony: 3, lotus: 2, musk: 3, amber: 1}},
+  {id: 'romantic', name: 'Pink Petal Note', insp: 'Romantic', notes: {lychee: 2, rose: 3, peony: 3, musk: 4}},
+  {id: 'mangotemp', name: 'Mango Glow', insp: 'Mango Temptation', notes: {mango: 6, vanilla: 3, sugar: 2, musk: 2}},
+  {id: 'freshclean', name: 'Laundry Day', insp: 'Fresh & Clean', notes: {lemon: 2, bergamot: 2, cotton: 5, musk: 4}},
+  {id: 'warmcozy', name: 'Blanket Fort', insp: 'Warm & Cozy', notes: {berries: 2, vanilla: 4, amber: 3, cashmere: 3, musk: 2}},
+  {id: 'coolbright', name: 'Sunny Pop', insp: 'Cool & Bright', notes: {pineapple: 3, tangerine: 3, kiwi: 2, freesia: 2, musk: 2}},
+  {id: 'softdreamy', name: 'Dreamy Fluff', insp: 'Soft & Dreamy', notes: {pear: 2, lotus: 3, vanilla: 3, cashmere: 2, musk: 3}},
+  {id: 'sweetflirty', name: 'Sweet Wink', insp: 'Sweet & Flirty', notes: {strawberry: 3, cottoncandy: 3, peony: 2, sugar: 3, musk: 2}},
+  // originals
+  {id: 'o-vampkiss', name: 'Vampire Kiss', notes: {blackcherry: 5, pinkpepper: 1, rose: 3, amber: 2, vanilla: 2, patchouli: 1}},
+  {id: 'o-oxblood', name: 'Oxblood', notes: {pomegranate: 4, rose: 3, leather: 2, amber: 3, musk: 1}},
+  {id: 'o-graveyard', name: 'Graveyard Garden', notes: {rain: 3, violet: 3, ivy: 2, moss: 3, cedar: 2}},
+  {id: 'o-coffincandy', name: 'Coffin Candy', notes: {blackcurrant: 3, cottoncandy: 4, sugar: 2, vanilla: 2, musk: 2}},
+  {id: 'o-hoodie', name: 'Rainy Day Hoodie', notes: {rain: 4, cotton: 3, cashmere: 3, vanilla: 1, musk: 3}},
+  {id: 'o-lipgloss', name: 'Cherry Lip Gloss', notes: {blackcherry: 4, strawberry: 1, sugar: 4, vanilla: 3, musk: 1}},
+  {id: 'o-library', name: 'Haunted Library', notes: {tea: 3, oldbooks: 5, leather: 1, vanilla: 2, cedar: 2}},
+  {id: 'o-mallgoth', name: 'Mall Goth 2003', notes: {berries: 3, cottoncandy: 3, patchouli: 2, incense: 2, musk: 3}},
+  {id: 'o-cookies', name: 'Fresh Baked Cookies', notes: {buttercream: 4, brownsugar: 4, cake: 2, vanilla: 3, cocoa: 1}},
+  {id: 'o-strawmilk', name: 'Strawberry Milk', notes: {strawberry: 5, cream: 4, sugar: 2, vanilla: 2}},
+  {id: 'o-sleepover', name: 'Sleepover', notes: {marshmallow: 4, cottoncandy: 2, cotton: 3, vanilla: 2, musk: 2}},
+  {id: 'o-snowday', name: 'Snow Day', notes: {peppermint: 1, frost: 4, cocoa: 3, marshmallow: 3, musk: 2}},
+  {id: 'o-gelpen', name: 'Glitter Gel Pen', notes: {grapefruit: 2, berries: 4, cottoncandy: 3, sugar: 2, musk: 2}},
+  {id: 'o-candle', name: 'Candlelit Chapel', notes: {bergamot: 1, incense: 5, amber: 3, sandalwood: 3, musk: 1}},
+  {id: 'o-fairy', name: 'Fairy Ring', notes: {pear: 2, lilac: 3, daisy: 2, moss: 3, musk: 3}},
+  {id: 'o-lemonbar', name: 'Lemon Bar', notes: {lemon: 5, buttercream: 3, sugar: 3, vanilla: 2}},
+  {id: 'o-velvetcoffin', name: 'Velvet Coffin', notes: {plum: 2, violet: 3, tuberose: 2, oldbooks: 2, incense: 2, musk: 2}},
+  {id: 'o-pumpkinpatch', name: 'Pumpkin Patch Night', notes: {redapple: 2, pumpkin: 4, woodsmoke: 3, cinnamon: 2, brownsugar: 2}},
 ];
 
-const POPULAR = new Set('wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
+const POPULAR = new Set('lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
 const STRENGTHS = {mist: {name: 'Body mist', oil: 0.05}, edt: {name: 'Eau de toilette', oil: 0.10}, edp: {name: 'Eau de parfum', oil: 0.20}};
 const DROP_ML = 0.05;
 const BOTTLES = [['mist', 'Mist'], ['round', 'Round'], ['tall', 'Tall'], ['heart', 'Heart'], ['vintage', 'Vintage']];
