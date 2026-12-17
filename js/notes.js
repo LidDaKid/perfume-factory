@@ -206,7 +206,7 @@ const SCENTS = [
   {id: 'witchesbrew', name: 'Cauldron Bubble', insp: 'Witches Brew', notes: {plum: 3, blackcurrant: 3, clove: 1, patchouli: 3, amber: 2, woodsmoke: 1}},
   {id: 'poisonapple', name: 'One Bite Apple', insp: 'Poison Apple', notes: {redapple: 5, blackcherry: 2, cinnamon: 1, caramel: 2, musk: 2}},
   {id: 'candycorn', name: 'Candy Corn Rows', insp: 'Candy Corn', notes: {buttercream: 3, honey: 3, sugar: 4, vanilla: 3}},
-  {id: 'ghoulfriend', name: 'Ghoulie Bestie', insp: 'Ghoul Friend', notes: {lime: 2, berries: 3, cottoncandy: 3, marshmallow: 2, vanilla: 2, musk: 1}},
+  {id: 'ghoulfriend', name: 'Ghoulie Bestie', insp: 'Ghoul Friend', notes: {strawberry: 5, blackberry: 1, peony: 4, tangerine: 2, lemon: 1, musk: 2}},
   {id: 'touchgold', name: 'Gilded Glow', insp: 'Touch of Gold', notes: {tangerine: 2, orchid: 3, honey: 2, amber: 4, vanilla: 2, musk: 2}},
   {id: 'o-blackcat', name: 'Black Cat Nap', notes: {plum: 2, violet: 2, cashmere: 4, vanilla: 2, musk: 3}},
   {id: 'o-ghoststory', name: 'Ghost Story', notes: {frost: 3, marshmallow: 4, lily: 2, musk: 4}},
