@@ -106,3 +106,5 @@ h1 em{font-style:italic;color:transparent}
 #tip small{color:#a88890;font-weight:600;text-transform:capitalize}
 #tip.show{opacity:1}
 @media (max-height:720px){#card{width:270px;font-size:13px}#readouts{bottom:80px}}
+
+.filters{justify-content:flex-start;margin-bottom:10px}

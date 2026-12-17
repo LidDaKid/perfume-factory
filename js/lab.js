@@ -189,7 +189,7 @@ const LAB = (() => {
     const liqProf = [[0, .002], [.0128, .002], [.0128, .036], [0, .036]].map(([x, y]) => new THREE.Vector2(x, y));
     const glassG = new THREE.LatheGeometry(prof, 20), liqG = new THREE.LatheGeometry(liqProf, 16), capG = new THREE.CylinderGeometry(.0072, .0072, .016, 16).translate(0, .074, 0);
     const tagG = new THREE.PlaneGeometry(.018, .011).translate(0, .025, .0152);
-    const items = []; tiers.forEach(t => { const ns = NOTES.filter(n => n.tier === t.tier); ns.forEach((n, i) => { const a = A0 + .06 + (A1 - A0 - .12) * (i + .5) / ns.length; items.push({n, a, t}); }); });
+    const items = []; tiers.forEach(t => { const ns = NOTES.filter(n => n.tier === t.tier); const k = Math.min(1, t.r * (A1 - A0 - .12) / ns.length / .034); ns.forEach((n, i) => { const a = A0 + .06 + (A1 - A0 - .12) * (i + .5) / ns.length; items.push({n, a, t, k}); }); });
     const cnt = items.length;
     const liqMat = new THREE.MeshPhysicalMaterial({color: 0xffffff, roughness: .1, transparent: low, opacity: .85, clearcoat: 1});
     vial.glass = new THREE.InstancedMesh(glassG, glassMat(0xffffff, low ? {opacity: .3} : {}), cnt);
@@ -198,7 +198,7 @@ const LAB = (() => {
     vial.base = []; const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1);
     items.forEach((it, i) => { const p = V(ORG.x + Math.cos(it.a) * it.t.r, TOP + it.t.h, ORG.z + Math.sin(it.a) * it.t.r);
       q.setFromAxisAngle(V(0, 1, 0), Math.atan2(-p.x, .9 - p.z));
-      vial.base.push({p, q: q.clone()}); m4.compose(p, q, sc);
+      sc.setScalar(it.k); vial.base.push({p, q: q.clone(), k: it.k}); m4.compose(p, q, sc);
       [vial.glass, vial.liq, vial.cap, vial.tag].forEach(im => im.setMatrixAt(i, m4)); vial.liq.setColorAt(i, new THREE.Color(it.n.color)); L.vialIndex.push(it.n.id); });
     vial.liq.instanceColor.needsUpdate = true; vial.glass.renderOrder = 2;
     [vial.glass, vial.liq, vial.cap, vial.tag].forEach(im => { im.castShadow = false; scene.add(im); });
@@ -210,7 +210,7 @@ const LAB = (() => {
   function vialTick(dt) {
     if (!vial.base) return; let ch = false; const m4 = new THREE.Matrix4(), sc = new THREE.Vector3(1, 1, 1), p = new THREE.Vector3();
     for (let i = 0; i < vial.lift.length; i++) { const tg = i === selIdx ? 1 : i === hoverIdx ? .35 : 0, v = vial.lift[i] + (tg - vial.lift[i]) * Math.min(1, dt * 10);
-      if (Math.abs(v - vial.lift[i]) > .0005) { vial.lift[i] = v; ch = true; p.copy(vial.base[i].p); p.y += v * .03; m4.compose(p, vial.base[i].q, sc); [vial.glass, vial.liq, vial.cap, vial.tag].forEach(im => im.setMatrixAt(i, m4)); } }
+      if (Math.abs(v - vial.lift[i]) > .0005) { vial.lift[i] = v; ch = true; p.copy(vial.base[i].p); p.y += v * .03; sc.setScalar(vial.base[i].k); m4.compose(p, vial.base[i].q, sc); [vial.glass, vial.liq, vial.cap, vial.tag].forEach(im => im.setMatrixAt(i, m4)); } }
     if (ch) { [vial.glass, vial.liq, vial.cap, vial.tag].forEach(im => im.instanceMatrix.needsUpdate = true); dirty = true; }
   }
   let hoverIdx = -1; L.setHover = i => { if (hoverIdx !== i) { hoverIdx = i; dirty = true; } };

@@ -35,12 +35,20 @@
     $('scentGrid').classList.add('hidden'); $('shelfList').classList.add('hidden'); $('modes').classList.remove('hidden');
     LAB.view('title'); LAB.showDropper(null); LAB.selectNote(null); LAB.showLine(null); LAB.setLiquid(0, '#fff', 0); LAB.showStage(null); refreshShelf();
   }
+  const SCENT_CATS = [['all', 'All'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
+  const GROUP = {citrus: 'fruity', fruity: 'fruity', floral: 'floral', gourmand: 'sweet', fresh: 'fresh', green: 'fresh', spicy: 'cozy', amber: 'cozy', woody: 'cozy', musky: null};
+  let scentCat = 'all';
+  function scentGroup(sc) { const t = {}; for (const id in sc.notes) { const k = GROUP[NOTE[id].fam]; if (k) t[k] = (t[k] || 0) + sc.notes[id]; }
+    return Object.keys(t).sort((a, b) => t[b] - t[a])[0]; }
   function showScents() {
     $('modes').classList.add('hidden'); const g = $('scentGrid'); g.classList.remove('hidden'); g.innerHTML = '';
     const best = store('perfume-best', {});
     const back = document.createElement('button'); back.className = 'chip back'; back.textContent = 'Back'; back.onclick = () => { SFX.click(); showTitle(); }; g.appendChild(back);
+    const fil = document.createElement('div'); fil.className = 'row filters'; g.appendChild(fil);
     const grid = document.createElement('div'); grid.className = 'grid'; g.appendChild(grid);
-    SCENTS.forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
+    SCENT_CATS.forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (scentCat === k ? ' on' : ''); c.textContent = label;
+      c.onclick = () => { SFX.click(); scentCat = k; showScents(); }; fil.appendChild(c); });
+    SCENTS.filter(sc => scentCat === 'all' || scentGroup(sc) === scentCat).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
       const dots = Object.keys(sc.notes).map(id => `<i style="background:${NOTE[id].color}"></i>`).join('');
       b.innerHTML = `<b>${sc.name}</b><small>inspired by ${sc.insp}</small><span class="dots">${dots}</span><span class="best">${best[sc.id] ? starStr(best[sc.id]) : ''}</span>`;
       b.onclick = () => { SFX.click(); start('recreate', sc); }; grid.appendChild(b); });
