@@ -17,6 +17,7 @@ const NOTES = [
   ['plum', 'Plum', 'top', 'fruity', '#8a3a7a'], ['blackcurrant', 'Black Currant', 'top', 'fruity', '#5a2050'],
   ['mango', 'Mango', 'top', 'fruity', '#f8b030'], ['blackberry', 'Blackberry', 'top', 'fruity', '#4a1840'], ['orange', 'Sweet Orange', 'top', 'citrus', '#f89020'],
   ['cranberry', 'Cranberry', 'top', 'fruity', '#b01838'], ['pomegranate', 'Pomegranate', 'top', 'fruity', '#a01030'],
+  ['passionfruit', 'Passionfruit', 'top', 'fruity', '#f0a020'], ['banana', 'Banana', 'top', 'fruity', '#f8e070'],
   ['rose', 'Rose', 'heart', 'floral', '#f06080'], ['peony', 'Peony', 'heart', 'floral', '#f8a0c0'], ['jasmine', 'Jasmine', 'heart', 'floral', '#f8f0c0'],
   ['gardenia', 'Gardenia', 'heart', 'floral', '#f8f4e0'], ['freesia', 'Freesia', 'heart', 'floral', '#e8d0f8'], ['sweetpea', 'Sweet Pea', 'heart', 'floral', '#f8b8e0'],
   ['lavender', 'Lavender', 'heart', 'floral', '#b098e0'], ['lily', 'Lily', 'heart', 'floral', '#f8e8f0'], ['magnolia', 'Magnolia', 'heart', 'floral', '#f8d8e0'],
@@ -28,6 +29,7 @@ const NOTES = [
   ['orangeblossom', 'Orange Blossom', 'heart', 'floral', '#fbe8c8'], ['tuberose', 'Tuberose', 'heart', 'floral', '#f8f0e8'], ['hibiscus', 'Hibiscus', 'heart', 'floral', '#e83a6a'],
   ['plumeria', 'Plumeria', 'heart', 'floral', '#f8d890'], ['waterlily', 'Water Lily', 'heart', 'floral', '#d8e8f8'], ['ginger', 'Ginger', 'heart', 'spicy', '#e0b060'],
   ['coffee', 'Coffee', 'heart', 'gourmand', '#4a2a18'], ['aloe', 'Aloe', 'heart', 'fresh', '#a0e0a0'], ['tea', 'White Tea', 'heart', 'green', '#e8e0b0'],
+  ['chamomile', 'Chamomile', 'heart', 'floral', '#f8f0a0'], ['frost', 'Icy Air', 'heart', 'fresh', '#d8f0ff'],
   ['vanilla', 'Vanilla', 'base', 'gourmand', '#f0d8a0'], ['sugar', 'Sugar Crystals', 'base', 'gourmand', '#fff4e8'], ['caramel', 'Caramel', 'base', 'gourmand', '#c87a28'],
   ['coconut', 'Coconut', 'base', 'gourmand', '#fff8f0'], ['almond', 'Almond Crème', 'base', 'gourmand', '#f0e0c8'], ['marshmallow', 'Marshmallow', 'base', 'gourmand', '#fff0f4'],
   ['praline', 'Praline', 'base', 'gourmand', '#a86a3a'], ['tonka', 'Tonka Bean', 'base', 'gourmand', '#8a5a30'], ['buttercream', 'Buttercream', 'base', 'gourmand', '#fff0c8'],
@@ -120,8 +122,27 @@ const SCENTS = [
   {id: 'bramble', name: 'Bramble Patch', insp: 'Blackberry Bramble', notes: {blackberry: 5, raspberry: 2, greenleaves: 2, vanilla: 2, musk: 2}},
   {id: 'tuberose', name: 'Midnight Tuberose', insp: 'Tuberose', notes: {tuberose: 5, jasmine: 2, gardenia: 2, sandalwood: 2, musk: 2}},
   {id: 'whitetea', name: 'Quiet Tea', insp: 'White Tea & Sage', notes: {bergamot: 2, tea: 5, greenleaves: 2, cedar: 2, musk: 2}},
+  {id: 'ggorgeous', name: 'Pink Picnic', insp: 'Gingham Gorgeous', notes: {berries: 3, peony: 3, orchid: 2, cotton: 2, musk: 3}},
+  {id: 'gfresh', name: 'Fresh Picnic', insp: 'Gingham Fresh', notes: {greenapple: 2, cucumber: 2, cotton: 4, rain: 2, musk: 3}},
+  {id: 'purewonder', name: 'Pure Daydream', insp: 'Pure Wonder', notes: {bergamot: 2, lily: 3, orangeblossom: 3, sandalwood: 3, musk: 3}},
+  {id: 'amberblush', name: 'Amber Flush', insp: 'Amber Blush', notes: {pear: 2, coconut: 2, amber: 5, vanilla: 3, musk: 2}},
+  {id: 'xmasmorning', name: 'Christmas Sunrise', insp: 'Bright Christmas Morning', notes: {tangerine: 4, orange: 2, sugar: 3, vanilla: 3, musk: 2}},
+  {id: 'sparklesnow', name: 'Glitter Snow', insp: 'Fresh Sparkling Snow', notes: {bergamot: 2, frost: 5, cotton: 2, rain: 2, musk: 3}},
+  {id: 'kitchenlemon', name: 'Lemon Kitchen', insp: 'Kitchen Lemon', notes: {lemon: 6, lime: 2, greenleaves: 2, rain: 2, musk: 1}},
+  {id: 'maitai', name: 'Mango Luau', insp: 'Mango Mai Tai', notes: {mango: 4, pineapple: 2, orange: 2, coconut: 2, sugar: 2, musk: 1}},
+  {id: 'weekend', name: 'Lazy Weekend', insp: 'Endless Weekend', notes: {grapefruit: 3, raspberry: 2, magnolia: 3, cotton: 2, musk: 3}},
+  {id: 'bluecitrus', name: 'Blue Hour Citrus', insp: 'Midnight Blue Citrus', notes: {bergamot: 3, lemon: 2, lime: 2, rain: 2, cedar: 2, musk: 2}},
+  {id: 'pumpkinapple', name: 'Apple Patch Pumpkin', insp: 'Pumpkin Apple', notes: {redapple: 4, pumpkin: 4, cinnamon: 2, brownsugar: 2}},
+  {id: 'sweetapple', name: 'Sugar Apple', insp: 'Sweet Apple', notes: {redapple: 5, greenapple: 2, sugar: 3, vanilla: 2}},
+  {id: 'morningair', name: 'Cool Morning', insp: 'Crisp Morning Air', notes: {bergamot: 2, frost: 3, rain: 3, greenleaves: 2, musk: 3}},
+  {id: 'buttercream', name: 'Frosting Swirl', insp: 'Vanilla Buttercream', notes: {buttercream: 5, vanilla: 4, sugar: 2, cream: 2}},
+  {id: 'cupcake', name: 'Sprinkle Cupcake', insp: 'Frosted Cupcake', notes: {berries: 1, cake: 4, buttercream: 4, sugar: 2, vanilla: 2}},
+  {id: 'bahamas', name: 'Tropic Getaway', insp: 'Bahamas Passionfruit & Banana Flower', notes: {passionfruit: 5, banana: 2, plumeria: 3, coconut: 2, musk: 1}},
+  {id: 'pinklemonade', name: 'Pink Lemon Stand', insp: 'Pink Lemonade', notes: {lemon: 4, raspberry: 3, strawberry: 2, sugar: 3}},
+  {id: 'chamomile', name: 'Sleepy Petals', insp: 'Lavender Chamomile', notes: {lavender: 5, chamomile: 4, vanilla: 2, musk: 2}},
 ];
 
+const POPULAR = new Set('wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
 const STRENGTHS = {mist: {name: 'Body mist', oil: 0.05}, edt: {name: 'Eau de toilette', oil: 0.10}, edp: {name: 'Eau de parfum', oil: 0.20}};
 const DROP_ML = 0.05;
 const BOTTLES = [['mist', 'Mist'], ['round', 'Round'], ['tall', 'Tall'], ['heart', 'Heart'], ['vintage', 'Vintage']];
