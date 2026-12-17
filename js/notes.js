@@ -387,10 +387,53 @@ const SCENTS = [
   {id: 'electricfantasy', name: 'Electric Pop Star', insp: 'Electric Fantasy', notes: {lime: 2, berries: 3, lily: 2, cottoncandy: 3, musk: 2}},
   {id: 'mauifantasy', name: 'Maui Pop Star', insp: 'Maui Fantasy', notes: {pineapple: 3, plumeria: 3, coconut: 3, musk: 2}},
   {id: 'fantasyintimate', name: 'Fantasy Hush', insp: 'Fantasy Intimate', notes: {honey: 3, orchid: 2, vanilla: 4, cashmere: 2, musk: 2}},
+  // random real ones
+  {id: 'no5', name: 'Number Five', insp: 'No. 5', notes: {bergamot: 2, rose: 3, jasmine: 3, iris: 1, sandalwood: 2, vanilla: 2, musk: 2}},
+  {id: 'chance', name: 'Lucky Chance', insp: 'Chance Eau Tendre', notes: {grapefruit: 3, quince: 2, jasmine: 3, iris: 1, musk: 4}},
+  {id: 'jadore', name: 'Golden Adore', insp: 'J’adore', notes: {pear: 2, melon: 1, magnolia: 3, jasmine: 3, rose: 1, musk: 2, vanilla: 1}},
+  {id: 'missdior', name: 'Bow Bouquet', insp: 'Miss Dior Blooming Bouquet', notes: {peony: 5, rose: 3, bergamot: 1, musk: 4}},
+  {id: 'libre', name: 'Set Free', insp: 'Libre', notes: {tangerine: 2, lavender: 3, orangeblossom: 3, jasmine: 1, vanilla: 3, musk: 1}},
+  {id: 'gorgeousgardenia', name: 'Garden Party', insp: 'Flora Gorgeous Gardenia', notes: {pear: 2, berries: 2, gardenia: 5, jasmine: 1, brownsugar: 2, patchouli: 1}},
+  {id: 'ari', name: 'Ponytail', insp: 'Ari', notes: {pear: 2, raspberry: 2, lily: 2, marshmallow: 4, musk: 3}},
+  {id: 'thanku', name: 'Next Chapter', insp: 'Thank U, Next', notes: {pear: 2, raspberry: 2, peach: 2, coconut: 3, cake: 2, musk: 2}},
+  {id: 'rem', name: 'Dream Sleep', insp: 'R.E.M.', notes: {pear: 2, lavender: 3, fig: 1, caramel: 2, marshmallow: 3, tonka: 2}},
+  {id: 'modvanilla', name: 'Mod Vanilla Glow', insp: 'Mod Vanilla', notes: {coconut: 2, vanilla: 6, tonka: 2, musk: 2}},
+  {id: 'juicycouture', name: 'Velour Tracksuit', insp: 'Juicy Couture', notes: {watermelon: 3, greenapple: 2, tuberose: 3, caramel: 2, vanilla: 2, patchouli: 1}},
+  {id: 'parishilton', name: 'Heiress Pink', insp: 'Paris Hilton', notes: {redapple: 2, peach: 3, mimosa: 2, freesia: 3, sandalwood: 2, musk: 2}},
+  {id: 'happy', name: 'Good Mood', insp: 'Happy', notes: {bergamot: 2, tangerine: 3, grapefruit: 2, lily: 2, orchid: 2, musk: 2}},
+  {id: 'ckone', name: 'Everyone', insp: 'CK One', notes: {bergamot: 3, lemon: 2, pineapple: 1, tea: 3, cedar: 2, musk: 3}},
+  {id: 'coolwater', name: 'Cold Wave', insp: 'Cool Water', notes: {spearmint: 2, lavender: 3, seasalt: 3, cedar: 3, musk: 2}},
+  {id: 'perfect', name: 'Perfectly Imperfect', insp: 'Perfect', notes: {rhubarb: 3, daisy: 2, almond: 3, cream: 2, cashmere: 2, musk: 1}},
+  {id: 'daisylove', name: 'Daisy Crush', insp: 'Daisy Love', notes: {berries: 3, daisy: 4, cashmere: 3, musk: 3}},
+  {id: 'angel', name: 'Star Angel', insp: 'Angel', notes: {berries: 2, cottoncandy: 3, caramel: 2, honey: 1, cocoa: 2, patchouli: 2, vanilla: 2}},
+  {id: 'alien', name: 'Space Glow', insp: 'Alien', notes: {jasmine: 6, amber: 4, cashmere: 3}},
+  {id: 'candy', name: 'Caramel Candy', insp: 'Candy', notes: {caramel: 5, amber: 3, vanilla: 3, musk: 2}},
+  {id: 'hypnoticpoison', name: 'Sleepy Spell', insp: 'Hypnotic Poison', notes: {plum: 2, coconut: 2, almond: 4, jasmine: 2, vanilla: 4, musk: 1}},
+  {id: 'tobaccovanille', name: 'Smoky Vanilla', insp: 'Tobacco Vanille', notes: {woodsmoke: 3, cocoa: 2, tonka: 3, vanilla: 5, honey: 1}},
+  {id: 'lostcherry', name: 'Lost and Found Cherry', insp: 'Lost Cherry', notes: {blackcherry: 5, almond: 3, bourbon: 2, rose: 1, tonka: 2, sandalwood: 1}},
+  {id: 'santal33', name: 'Sandal Thirty-Three', insp: 'Santal 33', notes: {violet: 2, iris: 2, sandalwood: 5, cedar: 3, leather: 2}},
+  {id: 'fireplace', name: 'Fireside Chair', insp: 'By the Fireplace', notes: {pinkpepper: 1, clove: 1, orange: 2, woodsmoke: 4, vanilla: 3, cashmere: 2}},
+  {id: 'lazysunday', name: 'Slow Sunday', insp: 'Lazy Sunday Morning', notes: {pear: 3, lily: 3, iris: 2, musk: 5}},
+  {id: 'jazzclub', name: 'Late Night Jazz', insp: 'Jazz Club', notes: {pinkpepper: 2, lemon: 1, bourbon: 3, woodsmoke: 3, vanilla: 3}},
+  {id: 'bubblebath', name: 'Bubble Soak', insp: 'Bubble Bath', notes: {bergamot: 2, lavender: 2, rose: 2, coconut: 3, musk: 4}},
+  {id: 'missingperson', name: 'Missing You', insp: 'Missing Person', notes: {bergamot: 2, jasmine: 3, musk: 7}},
+  {id: 'sweettooth', name: 'Sweet Tooth Pop', insp: 'Sweet Tooth', notes: {caramel: 3, cocoa: 2, cream: 3, sugar: 3, vanilla: 2}},
+  {id: 'purr', name: 'Kitten Purr', insp: 'Purr', notes: {peach: 3, redapple: 2, jasmine: 3, vanilla: 2, musk: 3}},
+  {id: 'someday', name: 'One Day', insp: 'Someday', notes: {pear: 2, tangerine: 2, raspberry: 2, jasmine: 2, vanilla: 2, musk: 3}},
+  {id: 'amazinggrace', name: 'Graceful', insp: 'Amazing Grace', notes: {bergamot: 2, lily: 3, rose: 2, musk: 6}},
+  {id: 'vanillacoco21', name: 'Coco Vanilla Twenty-One', insp: 'Utopia Vanilla Coco 21', notes: {coconut: 4, vanilla: 5, sugar: 2, musk: 2}},
+  {id: 'greentea', name: 'Green Tea Garden', insp: 'Green Tea', notes: {lemon: 2, bergamot: 2, tea: 6, jasmine: 1, musk: 2}},
+  {id: 'pearfreesia', name: 'Pear + Petal', insp: 'English Pear & Freesia', notes: {pear: 5, freesia: 4, patchouli: 1, musk: 3}},
+  {id: 'woodsage', name: 'Salt + Sage', insp: 'Wood Sage & Sea Salt', notes: {seasalt: 4, basil: 2, greenleaves: 2, cedar: 3, musk: 2}},
+  {id: 'peonysuede', name: 'Peony Suede', insp: 'Peony & Blush Suede', notes: {redapple: 2, peony: 5, rose: 2, leather: 2, musk: 2}},
+  {id: 'burberryher', name: 'Her Berries', insp: 'Her', notes: {strawberry: 3, berries: 3, jasmine: 2, amber: 2, musk: 3}},
+  {id: 'goodgirl', name: 'Good Girl Heel', insp: 'Good Girl', notes: {almond: 3, coffee: 2, tuberose: 3, jasmine: 2, cocoa: 2, tonka: 2}},
+  {id: 'monparis', name: 'Paris Crush', insp: 'Mon Paris', notes: {strawberry: 3, raspberry: 2, pear: 1, orangeblossom: 3, patchouli: 2, musk: 2}},
+  {id: 'borninroma', name: 'Roman Holiday', insp: 'Born in Roma', notes: {blackcurrant: 2, pinkpepper: 2, jasmine: 3, vanilla: 3, cashmere: 2}},
 ];
 
 const BRITNEY = new Set('fantasy midfantasy curious circusfantasy curiouscontrol believe hiddenfantasy radiance cosmicradiance fantasytwist islandfantasy niceremix naughtyremix privateshow rockerfemme sunsetfantasy prerogative glitterfantasy junglefantasy electricfantasy mauifantasy fantasyintimate'.split(' '));
-const DESIGNER = new Set('curiouscontrol believe hiddenfantasy radiance cosmicradiance fantasytwist islandfantasy niceremix naughtyremix privateshow rockerfemme sunsetfantasy prerogative glitterfantasy junglefantasy electricfantasy mauifantasy fantasyintimate cheirosa62 cheirosa68 cheirosa40 cloud sweetlikecandy vanilla28 pistgelato eilish you br540 blackopium lavieestbelle daisy flowerbomb cocomadem fantasy midfantasy curious circusfantasy vivajuicy blackstar forbiddenrose pinksugar'.split(' '));
+const DESIGNER = new Set('no5 chance jadore missdior libre gorgeousgardenia ari thanku rem modvanilla juicycouture parishilton happy ckone coolwater perfect daisylove angel alien candy hypnoticpoison tobaccovanille lostcherry santal33 fireplace lazysunday jazzclub bubblebath missingperson sweettooth purr someday amazinggrace vanillacoco21 greentea pearfreesia woodsage peonysuede burberryher goodgirl monparis borninroma curiouscontrol believe hiddenfantasy radiance cosmicradiance fantasytwist islandfantasy niceremix naughtyremix privateshow rockerfemme sunsetfantasy prerogative glitterfantasy junglefantasy electricfantasy mauifantasy fantasyintimate cheirosa62 cheirosa68 cheirosa40 cloud sweetlikecandy vanilla28 pistgelato eilish you br540 blackopium lavieestbelle daisy flowerbomb cocomadem fantasy midfantasy curious circusfantasy vivajuicy blackstar forbiddenrose pinksugar'.split(' '));
 const SUMMER = new Set('o-poolday o-sunscreen o-popsicle o-bonfire o-watermelonsugar o-funnelcake o-smoothie o-firefly o-snowcone pineapple waikiki maitai margarita lime cucmelon melonade ocean hibiscus bahamas plumeria mango'.split(' '));
 const FALL = new Set('o-ciderdonut o-pumpkinpie o-pecanpie o-cransauce o-leafpile o-cinnbroom o-maplelatte o-thanksgiving leaves pumpkin sweater flannel waffles pumpkincake caramelapple latte pumpkinapple toddy vpm o-hayride o-pumpkinpatch'.split(' '));
 const STPAT = new Set('o-shamrock o-mintshake o-potofgold o-irishrain o-sherbet o-clover spa basil touchgold'.split(' '));
@@ -402,7 +445,7 @@ const VALENTINE = new Set('o-loveletter o-chocberry o-convohearts o-cupid o-redv
 const EASTER = new Set('o-jellybeans o-peeps o-bunnytail o-basket o-carrotcake o-tulips o-lemonmeringue o-hotcross o-chocbunny o-robinegg o-lilysunday o-daffodil o-pastel sweetpea lilac sakura freesia o-fairy'.split(' '));
 const XMAS = new Set('traditions winter o-sugarplum o-candycane o-cocoabar o-stockings o-cabin o-treefarm o-gbhouse o-eggnog o-cranorange o-blackxmas o-ornament o-mistletoe o-silverbells o-snowglobe o-pajamas o-workshop candyapple noel peppermint snowball gingerbread cookie snowcashmere cranberry wreath bark xmasmorning sparklesnow balsam cocoa snowberry fireside o-snowday'.split(' '));
 const SPOOKY = new Set('o-sleepyvamp ghoulfriend o-blackcat o-ghoststory o-witchgarden o-hayride o-spiderlace o-monster o-treatbag o-cemetery o-pumpkinking o-bloodmoon vampblood witchesbrew poisonapple candycorn o-vampkiss o-oxblood o-graveyard o-coffincandy o-library o-mallgoth o-candle o-velvetcoffin o-pumpkinpatch darkkiss night amethyst'.split(' '));
-const POPULAR = new Set('cheirosa62 cloud vanilla28 br540 blackopium fantasy pinksugar ghoulfriend touchgold vampblood lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
+const POPULAR = new Set('no5 jadore missdior libre angel tobaccovanille lostcherry santal33 fireplace missingperson sweettooth thanku ari cheirosa62 cloud vanilla28 br540 blackopium fantasy pinksugar ghoulfriend touchgold vampblood lovespell pureseduction bombshell heavenly velvetpetals coconutpassion aquakiss freshclean warmcozy wishes sakura wvs toast sweetpea gingham night moon cucmelon teak twilight sweater leaves candyapple noel peppermint chiffon spa barevanilla velvetsugar darkkiss stars bourbonberry pumpkin beautiful balsam fireside cocoa ggorgeous purewonder amberblush xmasmorning sparklesnow kitchenlemon maitai'.split(' '));
 const HOLS = {spooky: SPOOKY, xmas: XMAS, val: VALENTINE, easter: EASTER, summer: SUMMER, fall: FALL, stpat: STPAT, july4: JULY4, nye: NYE, hanukkah: HANUKKAH, bday: BDAY};
 const STRENGTHS = {mist: {name: 'Body mist', oil: 0.05}, edt: {name: 'Eau de toilette', oil: 0.10}, edp: {name: 'Eau de parfum', oil: 0.20}};
 const DROP_ML = 0.05;
