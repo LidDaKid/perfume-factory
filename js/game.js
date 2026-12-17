@@ -35,7 +35,7 @@
     $('scentGrid').classList.add('hidden'); $('shelfList').classList.add('hidden'); $('modes').classList.remove('hidden');
     LAB.view('title'); LAB.showDropper(null); LAB.selectNote(null); LAB.showLine(null); LAB.setLiquid(0, '#fff', 0); LAB.showStage(null); refreshShelf();
   }
-  const SCENT_CATS = [['all', 'All'], ['pop', 'Popular'], ['orig', 'Originals'], ['spooky', 'Spooky'], ['xmas', 'Christmas'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
+  const SCENT_CATS = [['all', 'All'], ['pop', 'Popular'], ['orig', 'Originals'], ['vanilla', 'Vanilla'], ['spooky', 'Spooky'], ['xmas', 'Christmas'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
   const GROUP = {citrus: 'fruity', fruity: 'fruity', floral: 'floral', gourmand: 'sweet', fresh: 'fresh', green: 'fresh', spicy: 'cozy', amber: 'cozy', woody: 'cozy', musky: null};
   let scentCat = 'all';
   function scentGroup(sc) { const t = {}; for (const id in sc.notes) { const k = GROUP[NOTE[id].fam]; if (k) t[k] = (t[k] || 0) + sc.notes[id]; }
@@ -48,7 +48,7 @@
     const grid = document.createElement('div'); grid.className = 'grid'; g.appendChild(grid);
     SCENT_CATS.forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (scentCat === k ? ' on' : ''); c.textContent = label;
       c.onclick = () => { SFX.click(); scentCat = k; showScents(); }; fil.appendChild(c); });
-    SCENTS.filter(sc => scentCat === 'all' || (scentCat === 'pop' ? POPULAR.has(sc.id) : scentCat === 'orig' ? !sc.insp : scentCat === 'spooky' ? SPOOKY.has(sc.id) : scentCat === 'xmas' ? XMAS.has(sc.id) : scentGroup(sc) === scentCat)).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
+    SCENTS.filter(sc => scentCat === 'all' || (scentCat === 'pop' ? POPULAR.has(sc.id) : scentCat === 'orig' ? !sc.insp : scentCat === 'vanilla' ? (sc.notes.vanilla || 0) >= 3 : scentCat === 'spooky' ? SPOOKY.has(sc.id) : scentCat === 'xmas' ? XMAS.has(sc.id) : scentGroup(sc) === scentCat)).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
       const dots = Object.keys(sc.notes).map(id => `<i style="background:${NOTE[id].color}"></i>`).join('');
       b.innerHTML = `<b>${sc.name}</b><small>${sc.insp ? 'inspired by ' + sc.insp : 'Original'}</small><span class="dots">${dots}</span><span class="best">${best[sc.id] ? starStr(best[sc.id]) : ''}</span>`;
       b.onclick = () => { SFX.click(); start('recreate', sc); }; grid.appendChild(b); });

@@ -237,6 +237,21 @@ const SCENTS = [
   {id: 'o-snowglobe', name: 'Snow Globe', notes: {peppermint: 1, frost: 3, marshmallow: 3, sugar: 3, musk: 3}},
   {id: 'o-pajamas', name: 'Christmas Morning PJs', notes: {coffee: 2, cinnamon: 2, cotton: 3, cashmere: 3, vanilla: 2}},
   {id: 'o-workshop', name: "Elf Workshop", notes: {cedar: 3, cinnamon: 2, caramel: 3, sugar: 3, vanilla: 1}},
+  // vanilla everything
+  {id: 'vanillalace', name: 'Lace Vanilla', insp: 'Vanilla Lace', notes: {pear: 2, freesia: 2, vanilla: 5, musk: 3}},
+  {id: 'o-blackvanilla', name: 'Black Vanilla', notes: {blackcherry: 1, vanilla: 6, tonka: 2, incense: 2, leather: 1}},
+  {id: 'o-vanillabat', name: 'Vanilla Bat', notes: {blackcherry: 3, vanilla: 6, sugar: 2, musk: 2}},
+  {id: 'o-vanillacupcake', name: 'Vanilla Cupcake', notes: {cake: 3, vanilla: 5, buttercream: 3, sugar: 2}},
+  {id: 'o-vanillachai', name: 'Vanilla Chai', notes: {tea: 2, cinnamon: 2, ginger: 1, cream: 2, vanilla: 5, brownsugar: 1}},
+  {id: 'o-vanillalatte', name: 'Vanilla Latte', notes: {coffee: 3, vanilla: 5, cream: 3, caramel: 1}},
+  {id: 'o-vanillaicecream', name: 'Vanilla Bean Ice Cream', notes: {vanilla: 6, cream: 4, sugar: 2, almond: 1}},
+  {id: 'o-vanillasweater', name: 'Vanilla Sweater', notes: {vanilla: 5, cashmere: 4, amber: 1, musk: 3}},
+  {id: 'o-cherrycola', name: 'Vanilla Cherry Cola', notes: {blackcherry: 4, lime: 1, cinnamon: 1, vanilla: 5, sugar: 2}},
+  {id: 'o-vanillarose', name: 'Vanilla Rose', notes: {rose: 4, vanilla: 5, sandalwood: 2, musk: 2}},
+  {id: 'o-vanillacloud', name: 'Vanilla Marshmallow Cloud', notes: {marshmallow: 4, vanilla: 5, cottoncandy: 1, musk: 3}},
+  {id: 'o-toastedvanilla', name: 'Toasted Vanilla', notes: {vanilla: 5, caramel: 2, tonka: 2, woodsmoke: 2, sandalwood: 1}},
+  {id: 'o-vanillaplum', name: 'Vanilla Plum Velvet', notes: {plum: 4, vanilla: 5, patchouli: 1, amber: 2, musk: 1}},
+  {id: 'o-vanillahoney', name: 'Honey Vanilla Milk', notes: {honey: 3, vanilla: 5, cream: 3, musk: 2}},
 ];
 
 const XMAS = new Set('traditions winter o-sugarplum o-candycane o-cocoabar o-stockings o-cabin o-treefarm o-gbhouse o-eggnog o-cranorange o-blackxmas o-ornament o-mistletoe o-silverbells o-snowglobe o-pajamas o-workshop candyapple noel peppermint snowball gingerbread cookie snowcashmere cranberry wreath bark xmasmorning sparklesnow balsam cocoa snowberry fireside o-snowday'.split(' '));
