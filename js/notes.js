@@ -38,6 +38,7 @@ const NOTES = [
   ['lotus', 'Lotus', 'heart', 'floral', '#f0b8d0'], ['daisy', 'Daisy', 'heart', 'floral', '#fff8d0'],
   ['tulip', 'Tulip', 'heart', 'floral', '#f890b0'],
   ['saffron', 'Saffron', 'heart', 'spicy', '#e8902a'], ['iris', 'Iris', 'heart', 'floral', '#a890d8'],
+  ['muguet', 'Lily of the Valley', 'heart', 'floral', '#f4f8e8'],
   ['vanilla', 'Vanilla', 'base', 'gourmand', '#f0d8a0'], ['sugar', 'Sugar Crystals', 'base', 'gourmand', '#fff4e8'], ['caramel', 'Caramel', 'base', 'gourmand', '#c87a28'],
   ['coconut', 'Coconut', 'base', 'gourmand', '#fff8f0'], ['almond', 'Almond Crème', 'base', 'gourmand', '#f0e0c8'], ['marshmallow', 'Marshmallow', 'base', 'gourmand', '#fff0f4'],
   ['praline', 'Praline', 'base', 'gourmand', '#a86a3a'], ['tonka', 'Tonka Bean', 'base', 'gourmand', '#8a5a30'], ['buttercream', 'Buttercream', 'base', 'gourmand', '#fff0c8'],
@@ -462,7 +463,7 @@ const SCENTS = [
   {id: 'o-vwoods', name: 'Vanilla Woods', notes: {vanilla: 5, sandalwood: 3, cedar: 2, tonka: 2}},
   {id: 'o-vmusk', name: 'Vanilla Musk', notes: {vanilla: 6, musk: 6}},
   // even more real ones
-  {id: 'jmpsugar', name: 'Sugar Rush Paris', insp: 'Jean Marc Paris Sugar', notes: {berries: 2, cottoncandy: 3, sugar: 4, caramel: 2, vanilla: 3, musk: 1}},
+  {id: 'jmpsugar', name: 'Sugar Rush Paris', insp: 'Jean Marc Paris Sugar', notes: {grapefruit: 2, orange: 2, blackcurrant: 2, jasmine: 2, rose: 2, muguet: 2, sugar: 3, vanilla: 3, patchouli: 1, musk: 3}},
   {id: 'sugarpop', name: 'Pop Fizz Candy', insp: 'Sugarpop Cotton Candy', notes: {blackcurrant: 2, prosecco: 3, greenleaves: 1, jasmine: 3, passionfruit: 1, patchouli: 1, amber: 2, sandalwood: 2, vetiver: 1}},
   {id: 'sauvage', name: 'Wild Desert', insp: 'Sauvage', notes: {bergamot: 3, pinkpepper: 2, lavender: 2, amber: 3, cedar: 3}},
   {id: 'brightcrystal', name: 'Crystal Clear', insp: 'Bright Crystal', notes: {pomegranate: 3, lemon: 2, peony: 3, lotus: 2, magnolia: 1, amber: 1, musk: 2}},
