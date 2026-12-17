@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfume Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div id="view"></div>
+<div id="vignette"></div>
+
+<div id="title">
+  <h1>Perfume <em>Factory</em></h1>
+  <div id="modes">
+    <button id="btnRecreate" class="big">Recreate</button>
+    <button id="btnFree" class="big">Make your own</button>
+    <button id="btnShelf" class="big ghost">My shelf</button>
+  </div>
+  <div id="scentGrid" class="hidden"></div>
+  <div id="shelfList" class="hidden"></div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <button id="btnMenu" class="chip">Menu</button>
+    <div id="phases"></div>
+    <div class="right">
+      <button id="btnGfx" class="chip">Low gfx</button>
+      <button id="btnMusic" class="chip">Music on</button>
+      <button id="btnSound" class="chip">Sound on</button>
+    </div>
+  </div>
+  <div id="card" class="panel">
+    <div class="rc-head"><div><span id="rcTitle"></span><small id="rcSub"></small></div><button id="rcToggle" class="mini">–</button></div>
+    <div id="rcBody"><table id="rcIng"></table><ol id="rcSteps"></ol></div>
+  </div>
+  <div id="notesPanel" class="panel"><div id="noteTabs"></div><div id="noteList"></div></div>
+  <div id="readouts" class="panel"></div>
+  <div id="actions"></div>
+</div>
+
+<div id="results" class="hidden">
+  <div class="res panel">
+    <h2 id="resTitle"></h2>
+    <div id="resStars"></div>
+    <div id="resMatch"></div>
+    <ul id="resNotes"></ul>
+    <div class="row">
+      <button id="btnSave" class="go">Save to shelf</button>
+      <button id="btnSprayRes">Spray</button>
+      <button id="btnAgain">Try again</button>
+      <button id="btnResMenu" class="ghost">Menu</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="tip"></div>
+
+<script src="js/three.min.js"></script>
+<script src="js/notes.js?v=1"></script>
+<script src="js/sfx.js?v=1"></script>
+<script src="js/lab.js?v=1"></script>
+<script src="js/game.js?v=1"></script>
+</body>
+</html>
