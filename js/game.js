@@ -37,6 +37,7 @@
   }
   const SCENT_CATS = [['all', 'All'], ['pop', 'Popular'], ['orig', 'Originals'], ['designer', 'Designer'], ['britney', 'Britney'], ['vanilla', 'Vanilla'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
   const HOL_CATS = [['spooky', 'Halloween'], ['xmas', 'Christmas'], ['val', "Valentine's"], ['easter', 'Easter'], ['summer', 'Summer'], ['fall', 'Fall'], ['stpat', "St. Patrick's"], ['july4', 'July 4th'], ['nye', "New Year's"], ['hanukkah', 'Hanukkah'], ['bday', 'Birthday']];
+  const AES_CATS = [['coquette', 'Coquette'], ['softgoth', 'Soft Goth'], ['scene', 'Scene'], ['y2k', 'Y2K'], ['academia', 'Dark Academia'], ['cottage', 'Cottagecore'], ['fairy', 'Fairycore'], ['grunge', 'Grunge'], ['vgirl', 'Vanilla Girl'], ['beach', 'Beach Girl']];
   const GROUP = {citrus: 'fruity', fruity: 'fruity', floral: 'floral', gourmand: 'sweet', fresh: 'fresh', green: 'fresh', spicy: 'cozy', amber: 'cozy', woody: 'cozy', musky: null};
   let scentCat = 'all';
   function scentGroup(sc) { const t = {}; for (const id in sc.notes) { const k = GROUP[NOTE[id].fam]; if (k) t[k] = (t[k] || 0) + sc.notes[id]; }
@@ -47,10 +48,10 @@
     const back = document.createElement('button'); back.className = 'chip back'; back.textContent = 'Back'; back.onclick = () => { SFX.click(); showTitle(); }; g.appendChild(back);
     const fil = document.createElement('div'); fil.className = 'row filters'; g.appendChild(fil);
     const grid = document.createElement('div'); grid.className = 'grid'; g.appendChild(grid);
-    const fil2 = document.createElement('div'); fil2.className = 'row filters'; g.insertBefore(fil2, grid);
-    [[SCENT_CATS, fil], [HOL_CATS, fil2]].forEach(([cats, row]) => cats.forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (scentCat === k ? ' on' : ''); c.textContent = label;
+    const fil2 = document.createElement('div'); fil2.className = 'row filters'; g.insertBefore(fil2, grid); const fil3 = document.createElement('div'); fil3.className = 'row filters'; g.insertBefore(fil3, grid);
+    [[SCENT_CATS, fil], [HOL_CATS, fil2], [AES_CATS, fil3]].forEach(([cats, row]) => cats.forEach(([k, label]) => { const c = document.createElement('button'); c.className = 'chip' + (scentCat === k ? ' on' : ''); c.textContent = label;
       c.onclick = () => { SFX.click(); scentCat = k; showScents(); }; row.appendChild(c); }));
-    SCENTS.filter(sc => scentCat === 'all' || (scentCat === 'pop' ? POPULAR.has(sc.id) : scentCat === 'orig' ? !sc.insp : scentCat === 'designer' ? DESIGNER.has(sc.id) : scentCat === 'britney' ? BRITNEY.has(sc.id) : scentCat === 'vanilla' ? (sc.notes.vanilla || 0) >= 3 : HOLS[scentCat] ? HOLS[scentCat].has(sc.id) : scentGroup(sc) === scentCat)).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
+    SCENTS.filter(sc => scentCat === 'all' || (scentCat === 'pop' ? POPULAR.has(sc.id) : scentCat === 'orig' ? !sc.insp : scentCat === 'designer' ? DESIGNER.has(sc.id) : scentCat === 'britney' ? BRITNEY.has(sc.id) : scentCat === 'vanilla' ? (sc.notes.vanilla || 0) >= 3 : (HOLS[scentCat] || AES[scentCat]) ? (HOLS[scentCat] || AES[scentCat]).has(sc.id) : scentGroup(sc) === scentCat)).forEach(sc => { const b = document.createElement('button'); b.className = 'scard';
       const dots = Object.keys(sc.notes).map(id => `<i style="background:${NOTE[id].color}"></i>`).join('');
       b.innerHTML = `<b>${sc.name}</b><small>${sc.insp ? 'inspired by ' + sc.insp : 'Original'}</small><span class="dots">${dots}</span><span class="best">${best[sc.id] ? starStr(best[sc.id]) : ''}</span>`;
       b.onclick = () => { SFX.click(); start('recreate', sc); }; grid.appendChild(b); });
