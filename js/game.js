@@ -37,7 +37,7 @@
   }
   const SCENT_CATS = [['all', 'All'], ['pop', 'Popular'], ['orig', 'Originals'], ['designer', 'Designer'], ['britney', 'Britney'], ['vanilla', 'Vanilla'], ['fruity', 'Fruity'], ['floral', 'Floral'], ['sweet', 'Sweet'], ['fresh', 'Fresh'], ['cozy', 'Cozy']];
   const HOL_CATS = [['spooky', 'Halloween'], ['xmas', 'Christmas'], ['val', "Valentine's"], ['easter', 'Easter'], ['summer', 'Summer'], ['fall', 'Fall'], ['stpat', "St. Patrick's"], ['july4', 'July 4th'], ['nye', "New Year's"], ['hanukkah', 'Hanukkah'], ['bday', 'Birthday']];
-  const AES_CATS = [['coquette', 'Coquette'], ['softgoth', 'Soft Goth'], ['scene', 'Scene'], ['y2k', 'Y2K'], ['academia', 'Dark Academia'], ['cottage', 'Cottagecore'], ['fairy', 'Fairycore'], ['grunge', 'Grunge'], ['vgirl', 'Vanilla Girl'], ['beach', 'Beach Girl']];
+  const AES_CATS = [['coquette', 'Coquette'], ['softgoth', 'Soft Goth'], ['scene', 'Scene'], ['y2k', 'Y2K'], ['academia', 'Dark Academia'], ['cottage', 'Cottagecore'], ['fairy', 'Fairycore'], ['grunge', 'Grunge'], ['vgirl', 'Vanilla Girl'], ['beach', 'Beach Girl'], ['princess', 'Princess'], ['mallgoth', 'Mall Goth'], ['pastelgoth', 'Pastel Goth'], ['emo', 'Emo'], ['kawaii', 'Kawaii'], ['witchy', 'Witchy'], ['rockstar', 'Rockstar GF'], ['lolita', 'Gothic Lolita']];
   const GROUP = {citrus: 'fruity', fruity: 'fruity', floral: 'floral', gourmand: 'sweet', fresh: 'fresh', green: 'fresh', spicy: 'cozy', amber: 'cozy', woody: 'cozy', musky: null};
   let scentCat = 'all';
   function scentGroup(sc) { const t = {}; for (const id in sc.notes) { const k = GROUP[NOTE[id].fam]; if (k) t[k] = (t[k] || 0) + sc.notes[id]; }
